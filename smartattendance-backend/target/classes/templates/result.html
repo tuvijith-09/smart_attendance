@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Attendance Result</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background:
+                linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+                url("/main.png") no-repeat center center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            backdrop-filter: blur(30px);
+            background: linear-gradient(
+                135deg,
+                rgba(10,15,25,0.95),
+                rgba(20,25,40,0.95)
+            );
+            padding: 80px;
+            border-radius: 30px;
+            width: 800px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 0 80px rgba(0,255,255,0.4);
+            border: 1px solid rgba(0,255,255,0.3);
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        h2 {
+            font-size: 36px;
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: center;
+        }
+
+        th {
+            background: rgba(0,255,255,0.25);
+            font-size: 17px;
+            border-radius: 6px;
+        }
+
+        tr {
+            background: rgba(255,255,255,0.06);
+            transition: 0.3s;
+        }
+
+        tr:hover {
+            background: rgba(0,255,255,0.15);
+        }
+
+        .present {
+            color: #00ff9d;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .absent {
+            color: #ff4d4d;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .unknown {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #ffcc00;
+        }
+
+        .btn {
+            padding: 14px 45px;
+            background: linear-gradient(45deg, #00f5ff, #00ff9d);
+            border: none;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.4s;
+        }
+
+        .btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 25px #00ffcc;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Attendance Result</h2>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Student Name</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="att : ${attendanceList}">
+            <td th:text="${att.student.name}"></td>
+
+            <td th:text="${att.status}"
+                th:classappend="${att.status.name() == 'Present'} ? 'present' : 'absent'">
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <!-- Unknown Faces Section -->
+    <div class="unknown"
+         th:if="${unknownCount != null and unknownCount > 0}">
+        Unknown Faces Detected:
+        <span th:text="${unknownCount}"></span>
+    </div>
+
+    <br>
+
+    <a href="/">
+        <button class="btn">Back to Home</button>
+    </a>
+</div>
+
+</body>
+</html>

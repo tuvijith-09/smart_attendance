@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Click</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background:
+                linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+                url("/login2.jpg") no-repeat center center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* PREMIUM DARK CARD */
+        .card {
+            backdrop-filter: blur(35px);
+            background: #0f172a;   /* Solid dark navy */
+            padding: 100px;
+            border-radius: 40px;
+            width: 850px;
+            text-align: center;
+            color: white;
+            box-shadow:
+                0 0 100px rgba(0,255,255,0.3),
+                0 0 40px rgba(0,255,255,0.2) inset;
+            border: 1px solid rgba(0,255,255,0.4);
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        h1 {
+            font-size: 48px;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 20px;
+            opacity: 0.85;
+            margin-bottom: 60px;
+        }
+
+        .btn {
+            padding: 18px 60px;
+            background: linear-gradient(45deg, #00f5ff, #00ff9d);
+            border: none;
+            border-radius: 50px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.4s;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 35px #00ffcc;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Smart Click</h1>
+    <p>AI Powered Smart Attendance System</p>
+
+    <a href="/upload">
+        <button class="btn">Mark Attendance</button>
+    </a>
+</div>
+
+</body>
+</html>
